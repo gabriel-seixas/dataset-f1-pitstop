@@ -65,7 +65,7 @@ Execute as células do notebook de cima para baixo, tanto no Colab quanto no Jup
 
 ## Base de dados e recorte
 
-A análise utiliza a **versão 4** de *Formula 1 World Championship (1950–2026)*, de Samuel Pombourcq, publicada no Kaggle sob a licença CC BY-NC-SA 4.0. A base foi acessada em **1º de dezembro de 2026**. O identificador no Kaggle é `samuelpombourcq/formula-1-world-championship-1950-2026`. Os tempos de volta disponíveis começam em 1996, e os registros de pit stops começam em 2011. O recorte de 2026 termina no GP do Brasil de 8 de novembro. [Base no Kaggle](https://www.kaggle.com/datasets/samuelpombourcq/formula-1-world-championship-1950-2026) · [Licença dos dados](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+A análise utiliza a **versão 4** de *Formula 1 World Championship (1950–2026)*, de Samuel Pombourcq, publicada no Kaggle sob a licença CC BY-NC-SA 4.0. A base foi acessada em **1º de dezembro de 2026**. O identificador no Kaggle é `samuelpombourcq/formula-1-world-championship-1950-2026`. Os tempos de volta disponíveis começam em 1996, e os registros de pit stops começam em 2011. O recorte de 2026 termina no GP do Brasil de 8 de novembro. [Link do dataset original](https://www.kaggle.com/datasets/samuelpombourcq/formula-1-world-championship-1950-2026) · [Licença dos dados](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 A duração registrada pode incluir o trânsito pelo pit lane e o tempo de interrupções. Por isso, o notebook apresenta tanto as médias de todas as durações válidas quanto o recorte de até 60 segundos. [Documentação dos registros de pit stop](https://github.com/jolpica/jolpica-f1/blob/main/docs/endpoints/pitstops.md)
 
