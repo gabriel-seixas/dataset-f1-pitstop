@@ -1,12 +1,33 @@
 # Pit stops na Fórmula 1
 
-Projeto acadêmico de Big Data que usa Python, pandas e Matplotlib para relacionar registros de pit stops, tempos de volta e resultados de corrida. O notebook inclui a preparação dos dados, as comparações e os gráficos.
+Projeto acadêmico de Big Data sobre tempos de volta e pit stops na Fórmula 1.
+
+## Objetivo
+
+Investigar como a quantidade e a duração das paradas se relacionam com o desempenho nas corridas e no Mundial de Pilotos. O projeto compara pilotos, equipes, GPs e temporadas, examina o ritmo antes e depois das paradas e avalia como durações excepcionais influenciam as médias.
+
+## Integrantes
+
+| Nº | Nome completo |
+|---:|---|
+| 1 | A preencher |
+| 2 | A preencher |
+| 3 | A preencher |
+| 4 | A preencher |
+| 5 | A preencher |
 
 ## O que tem no repositório
 
 - [Notebook da análise](AV3_Analise_Pit_Stops_Formula1.ipynb) com o código e os gráficos da última execução.
+- [Dependências](requirements.txt) com as versões do ambiente local.
 - [Tabelas de resultados](resultados/) com contagens e médias por piloto e corrida, histórico de pilotos em atividade, comparações por equipe e temporada, correlações e tempos de volta antes e depois das paradas.
 - [Arquivo compactado de resultados](resultados.rar) com uma cópia anterior de 11 tabelas. A pasta `resultados/` também inclui a tabela de carreira dos pilotos em atividade.
+
+## Ambiente de execução
+
+A execução local foi verificada no Windows com **Python 3.12.14**. As bibliotecas de análise foram **pandas 3.0.1**, **NumPy 2.5.5** e **Matplotlib 3.11.2**. O ambiente de notebook usa **JupyterLab 4.6.7**, **IPython 9.19.1** e **ipykernel 7.4.0**. As versões estão fixadas no [`requirements.txt`](requirements.txt).
+
+No Google Colab, a sessão fornece o ambiente de notebook. A primeira célula usa as bibliotecas disponíveis e instala as que estiverem ausentes.
 
 ## Executar no Google Colab
 
@@ -17,13 +38,13 @@ Projeto acadêmico de Big Data que usa Python, pandas e Matplotlib para relacion
 
 ## Executar localmente
 
-Use Git, Python 3.11 ou superior e uma conexão à internet para a primeira execução.
+Use Git, Python 3.12 e uma conexão à internet para instalar as dependências e obter a base na primeira execução.
 
 ```powershell
 git clone https://github.com/gabriel-seixas/dataset-f1-pitstop.git
 cd dataset-f1-pitstop
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install jupyterlab "pandas>=2,<4" "matplotlib>=3.7,<4"
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m jupyterlab
 ```
 
@@ -33,9 +54,18 @@ No JupyterLab, abra `AV3_Analise_Pit_Stops_Formula1.ipynb` e escolha **Run → R
 
 Para usar um ZIP já baixado, defina a variável de ambiente `F1_BASE_ZIP` com o caminho absoluto do arquivo antes de abrir o JupyterLab. O notebook verifica o SHA-256 para garantir que usa a mesma versão da base. [Download do ZIP da versão 4](https://www.kaggle.com/api/v1/datasets/download/samuelpombourcq/formula-1-world-championship-1950-2026?datasetVersionNumber=4)
 
+## Ordem de execução
+
+Execute as células do notebook de cima para baixo, tanto no Colab quanto no JupyterLab.
+
+1. Importe as bibliotecas, baixe a base e confira o inventário dos arquivos.
+2. Trate os dados e relacione corridas, pilotos, equipes, resultados, voltas e paradas.
+3. Calcule os indicadores e gere os gráficos de duração e desempenho.
+4. Execute a síntese e a exportação para gravar as tabelas em `resultados/`.
+
 ## Base de dados e recorte
 
-A análise utiliza a versão 4 de *Formula 1 World Championship (1950–2026)*, de Samuel Pombourcq, publicada no Kaggle sob a licença CC BY-NC-SA 4.0. Os tempos de volta disponíveis começam em 1996, e os registros de pit stops começam em 2011. O recorte de 2026 termina no GP do Brasil de 8 de novembro. [Base no Kaggle](https://www.kaggle.com/datasets/samuelpombourcq/formula-1-world-championship-1950-2026) · [Licença dos dados](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+A análise utiliza a **versão 4** de *Formula 1 World Championship (1950–2026)*, de Samuel Pombourcq, publicada no Kaggle sob a licença CC BY-NC-SA 4.0. A base foi acessada em **1º de dezembro de 2026**. O identificador no Kaggle é `samuelpombourcq/formula-1-world-championship-1950-2026`. Os tempos de volta disponíveis começam em 1996, e os registros de pit stops começam em 2011. O recorte de 2026 termina no GP do Brasil de 8 de novembro. [Base no Kaggle](https://www.kaggle.com/datasets/samuelpombourcq/formula-1-world-championship-1950-2026) · [Licença dos dados](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 A duração registrada pode incluir o trânsito pelo pit lane e o tempo de interrupções. Por isso, o notebook apresenta tanto as médias de todas as durações válidas quanto o recorte de até 60 segundos. [Documentação dos registros de pit stop](https://github.com/jolpica/jolpica-f1/blob/main/docs/endpoints/pitstops.md)
 
