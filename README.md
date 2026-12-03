@@ -38,3 +38,23 @@ Para usar um ZIP já baixado, defina a variável de ambiente `F1_BASE_ZIP` com o
 A análise utiliza a versão 4 de *Formula 1 World Championship (1950–2026)*, de Samuel Pombourcq, publicada no Kaggle sob a licença CC BY-NC-SA 4.0. Os tempos de volta disponíveis começam em 1996, e os registros de pit stops começam em 2011. O recorte de 2026 termina no GP do Brasil de 8 de novembro. [Base no Kaggle](https://www.kaggle.com/datasets/samuelpombourcq/formula-1-world-championship-1950-2026) · [Licença dos dados](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 A duração registrada pode incluir o trânsito pelo pit lane e o tempo de interrupções. Por isso, o notebook apresenta tanto as médias de todas as durações válidas quanto o recorte de até 60 segundos. [Documentação dos registros de pit stop](https://github.com/jolpica/jolpica-f1/blob/main/docs/endpoints/pitstops.md)
+
+## Volume da base e do processamento
+
+A versão 4 da base contém 15 arquivos CSV, com 756.546 registros e 128 variáveis, somadas as colunas de cada tabela. Os CSVs descompactados ocupam 22,55 MB (22.550.100 bytes). O arquivo ZIP baixado ocupa 7,05 MB (7.052.543 bytes). Neste inventário, 1 MB corresponde a 1.000.000 de bytes.
+
+O notebook leu 680.844 registros em seis CSVs, que somam 20,61 MB (19,66 MiB) descompactados. A leitura inicial conferiu todas as 63 colunas desses arquivos. Para o tratamento e as junções, foram mantidas 27 variáveis. A contagem de registros soma as linhas de tabelas de entidades diferentes e exclui os cabeçalhos.
+
+| Arquivo | Registros | Variáveis no CSV | Variáveis usadas | Tamanho (bytes) |
+|---|---:|---:|---:|---:|
+| `races.csv` | 1.169 | 18 | 5 | 160.859 |
+| `drivers.csv` | 835 | 9 | 3 | 77.361 |
+| `constructors.csv` | 205 | 5 | 2 | 15.357 |
+| `results.csv` | 26.313 | 18 | 7 | 1.412.370 |
+| `pit_stops.csv` | 13.029 | 7 | 5 | 463.153 |
+| `lap_times.csv` | 639.293 | 6 | 5 | 18.485.801 |
+| **Total** | 680.844 | 63 | 27 | 20.614.901 |
+
+O volume efetivamente processado no notebook abrangeu 639.293 tempos de volta válidos e 13.029 paradas em 329 GPs. Após a seleção das voltas de referência, 10.977 paradas puderam ser comparadas quanto ao ritmo antes e depois. Esses recortes fazem parte do volume lido.
+
+A comparação complementar dos campeões, apresentada na seção 5.7 do relatório, usou também o arquivo `driver_standings.csv`, com 35.072 registros, sete variáveis originais, cinco selecionadas e 820.974 bytes. Somando os sete arquivos distintos consultados no estudo, foram 715.916 registros em 21,44 MB descompactados, com 70 variáveis de origem e 32 selecionadas. A comparação de campeões reuniu 322 combinações de piloto e temporada após os filtros.
