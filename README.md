@@ -10,11 +10,11 @@ Investigar como a quantidade e a duração das paradas se relacionam com o desem
 
 | Nº | Nome completo |
 |---:|---|
-| 1 | A preencher |
-| 2 | A preencher |
-| 3 | A preencher |
-| 4 | A preencher |
-| 5 | A preencher |
+| 1 | Flávio Nery Malaquias |
+| 2 | Gabriel Seixas Vostal de Almeida |
+| 3 | Iago de Carvalho Damasceno |
+| 4 | Ícaro Christenes Silva Ferrari de Mattos |
+| 5 | Nicole Flávia de Jesus Dias Santos |
 
 ## O que tem no repositório
 
